@@ -75,11 +75,36 @@
         padding:0 48px
       }
       .hero {
-        display:grid;
-        grid-template-columns:1.18fr 1fr;
-        gap:50px;
-        align-items:center;
-        padding:82px 0 76px
+        position:relative;
+        isolation:isolate;
+        overflow:hidden;
+        margin-top:24px;
+        padding:clamp(36px, 6vw, 76px);
+        background:#eeebed;
+        border:1px solid var(--line)
+      }
+      .hero::before {
+        content:"";
+        position:absolute;
+        inset:0;
+        z-index:-1;
+        background:
+          linear-gradient(90deg, #eeebed 16%, #eeebedf5 36%, #eeebed8c 54%, #eeebed15 80%),
+          url("assets/college-station-topo.webp") right center / cover no-repeat
+      }
+      .hero-copy {
+        max-width:650px
+      }
+      .hero-credit {
+        position:absolute;
+        inset-inline-end:12px;
+        bottom:12px;
+        padding:5px 10px;
+        background:#f4f2f3;
+        color:var(--muted);
+        font-size:11px;
+        text-decoration:underline;
+        text-underline-offset:2px
       }
       .eyebrow {
         font-size:11px;
@@ -123,38 +148,6 @@
         font-size:13px;
         border-bottom:1px solid var(--ink);
         padding-bottom:3px
-      }
-      .atlas {
-        position:relative;
-        height:385px;
-        background:#b8b3b6;
-        overflow:hidden;
-        border:1px solid #999396
-      }
-      .atlas svg {
-        width:100%;
-        height:100%
-      }
-      .atlas-label {
-        position:absolute;
-        left:22px;
-        bottom:20px;
-        font:10px/1.8 monospace;
-        letter-spacing:1px;
-        background:#f4f2f3df;
-        padding:9px 12px
-      }
-      .compass {
-        position:absolute;
-        right:22px;
-        top:17px;
-        font:12px Georgia;
-        text-align:center
-      }
-      .compass b {
-        font-size:30px;
-        display:block;
-        line-height:1
       }
       .strip {
         border-top:1px solid var(--line);
@@ -372,15 +365,15 @@
           padding:0 22px
         }
         .hero {
-          grid-template-columns:1fr;
-          gap:30px;
-          padding:45px 0
+          padding:32px 22px 182px
+        }
+        .hero::before {
+          background:
+            linear-gradient(180deg,#eeebed 52%,#eeebeddf 65%,#eeebed15 85%),
+            url("assets/college-station-topo.webp") center bottom / auto 75% no-repeat
         }
         h1 {
           font-size:47px
-        }
-        .atlas {
-          height:270px
         }
         .strip {
           flex-wrap:wrap;
@@ -531,7 +524,7 @@
     </header>
     <main>
       <section class="hero">
-        <div>
+        <div class="hero-copy">
           <div class="eyebrow">
             GIS · Cartography · Fieldwork
           </div>
@@ -560,43 +553,9 @@
             <a class="textlink" href="mailto:cwgrout79@gmail.com">cwgrout79@gmail.com</a>
           </p>
         </div>
-        <div class="atlas" aria-hidden="true">
-          <svg viewBox="0 0 440 385" fill="none">
-            <defs>
-              <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-                <path d="M44 0H0V44" stroke="#5f575b" stroke-width=".5" opacity=".5"/>
-              </pattern>
-            </defs>
-            <rect width="440" height="385" fill="url(#grid)"/>
-            <g stroke="#77646c" opacity=".7">
-              <path d="M-60 290C40 400 133 264 120 190S157 50 260 100 350 155 470 35"/>
-              <path d="M-70 270C35 380 152 264 140 190S165 75 260 120 370 175 470 65"/>
-              <path d="M-60 245C35 345 167 265 160 190S180 100 260 143 385 195 470 90"/>
-              <path d="M-50 220C35 310 185 260 180 195S195 125 265 165 400 220 480 115"/>
-              <path d="M-40 195C35 280 202 255 201 197S214 150 270 187 410 240 485 145"/>
-              <path d="M-30 170C35 252 221 250 222 199S230 180 275 210 417 265 490 175"/>
-              <path d="M-20 145C35 225 240 244 243 205S247 210 283 234 425 288 490 205"/>
-              <path d="M-10 120C35 200 250 220 264 217S300 300 440 320"/>
-            </g>
-            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#ece8ea" stroke-width="13"/>
-            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#681d35" stroke-width="1"/>
-            <path d="M50 75L185 150 300 120 385 280" stroke="#681d35" stroke-dasharray="4 5"/>
-            <circle cx="185" cy="150" r="7" fill="#681d35"/>
-            <circle cx="185" cy="150" r="16" stroke="#681d35"/>
-            <circle cx="300" cy="120" r="4" fill="#681d35"/>
-          </svg>
-          <div class="compass">
-            N
-            <b>
-              ↑
-            </b>
-          </div>
-          <div class="atlas-label">
-            GEOGRAPHIC PERSPECTIVE
-            <br>
-            DATA → PATTERN → INSIGHT
-          </div>
-        </div>
+        <a class="hero-credit" href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer">
+          College Station, TX · USGS The National Map
+        </a>
       </section>
       <div class="strip">
         <span>
