@@ -79,12 +79,56 @@
         border-bottom:1px solid var(--line)
       }
       .hero {
+        display:grid;
+        grid-template-columns:minmax(0, 650px) auto;
+        justify-content:space-between;
+        gap:24px;
         max-width:1280px;
         margin:auto;
         padding:clamp(48px, 7vw, 92px) 48px
       }
       .hero-copy {
         max-width:650px
+      }
+      .hero-mark {
+        position:relative;
+        display:grid;
+        place-items:center;
+        justify-self:end;
+        align-self:start;
+        width:clamp(110px, 17vw, 208px);
+        aspect-ratio:1;
+        margin:12px clamp(0px, 3vw, 42px) 0 0;
+        border:1px solid currentColor;
+        border-radius:50%;
+        color:var(--maroon);
+        background:#eeebedb8;
+        font:normal clamp(32px, 6vw, 76px)/1 Georgia,serif;
+        letter-spacing:-.09em;
+        pointer-events:none
+      }
+      .hero-mark::before {
+        content:"";
+        position:absolute;
+        inset:9%;
+        border:1px solid currentColor;
+        border-radius:inherit;
+        opacity:.32
+      }
+      .hero-mark::after {
+        content:"";
+        position:absolute;
+        left:50%;
+        top:-5%;
+        width:10%;
+        aspect-ratio:1;
+        background:currentColor;
+        transform:translateX(-50%) rotate(45deg)
+      }
+      @media(prefers-reduced-motion:reduce) {
+        .hero-mark {
+          opacity:1 !important
+        }
       }
       .eyebrow {
         font-size:11px;
@@ -345,7 +389,15 @@
           padding:0 22px
         }
         .hero {
-          padding:44px 22px
+          grid-template-columns:1fr;
+          gap:16px;
+          padding:28px 22px 44px
+        }
+        .hero-mark {
+          grid-row:1;
+          width:64px;
+          margin:0;
+          font-size:26px
         }
         h1 {
           font-size:47px
@@ -529,6 +581,7 @@
             <a class="textlink" href="mailto:cwgrout79@gmail.com">cwgrout79@gmail.com</a>
           </p>
         </div>
+        <div class="hero-mark" aria-hidden="true">CG</div>
       </section>
     </div>
     <main>
@@ -900,6 +953,26 @@
       </footer>
     </main>
     <script>
+    const hero = document.querySelector('.hero');
+    const heroMark = hero.querySelector('.hero-mark');
+    let fadeFrame = null;
+
+    function updateHeroMark() {
+      const { top, height } = hero.getBoundingClientRect();
+      heroMark.style.opacity = Math.max(0, Math.min(1, 1 + top / (height * 0.65)));
+      fadeFrame = null;
+    }
+
+    function scheduleHeroMarkUpdate() {
+      if (fadeFrame === null) {
+        fadeFrame = requestAnimationFrame(updateHeroMark);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleHeroMarkUpdate, { passive:true });
+    window.addEventListener('resize', scheduleHeroMarkUpdate);
+    updateHeroMark();
+
     const projectDisclosures = document.querySelectorAll('.project-disclosure');
 
     for (const disclosure of projectDisclosures) {
