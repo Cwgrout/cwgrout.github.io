@@ -74,37 +74,17 @@
         margin:auto;
         padding:0 48px
       }
-      .hero {
-        position:relative;
-        isolation:isolate;
-        overflow:hidden;
-        margin-top:24px;
-        padding:clamp(36px, 6vw, 76px);
-        background:#eeebed;
-        border:1px solid var(--line)
+      .masthead {
+        background:#eeebed url("assets/college-station-contours.webp") center / cover no-repeat;
+        border-bottom:1px solid var(--line)
       }
-      .hero::before {
-        content:"";
-        position:absolute;
-        inset:0;
-        z-index:-1;
-        background:
-          linear-gradient(90deg, #eeebed 16%, #eeebedf5 36%, #eeebed8c 54%, #eeebed15 80%),
-          url("assets/college-station-topo.webp") right center / cover no-repeat
+      .hero {
+        max-width:1280px;
+        margin:auto;
+        padding:clamp(48px, 7vw, 92px) 48px
       }
       .hero-copy {
         max-width:650px
-      }
-      .hero-credit {
-        position:absolute;
-        inset-inline-end:12px;
-        bottom:12px;
-        padding:5px 10px;
-        background:#f4f2f3;
-        color:var(--muted);
-        font-size:11px;
-        text-decoration:underline;
-        text-underline-offset:2px
       }
       .eyebrow {
         font-size:11px;
@@ -365,12 +345,7 @@
           padding:0 22px
         }
         .hero {
-          padding:32px 22px 182px
-        }
-        .hero::before {
-          background:
-            linear-gradient(180deg,#eeebed 52%,#eeebeddf 65%,#eeebed15 85%),
-            url("assets/college-station-topo.webp") center bottom / auto 75% no-repeat
+          padding:44px 22px
         }
         h1 {
           font-size:47px
@@ -503,26 +478,27 @@
     <a class="skip" href="#work">
       Skip to projects
     </a>
-    <header>
-      <a class="brand" href="#">
-        <span>
-          CG
-        </span>
-        Carter Grout
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#work">
-          Projects
+    <!-- College Station elevation contours derived from Mapzen Terrain Tiles. -->
+    <div class="masthead">
+      <header>
+        <a class="brand" href="#">
+          <span>
+            CG
+          </span>
+          Carter Grout
         </a>
-        <a href="#about">
-          About
-        </a>
-        <a href="https://github.com/cwgrout" target="_blank" rel="noopener">
-          GitHub ↗
-        </a>
-      </nav>
-    </header>
-    <main>
+        <nav aria-label="Main navigation">
+          <a href="#work">
+            Projects
+          </a>
+          <a href="#about">
+            About
+          </a>
+          <a href="https://github.com/cwgrout" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+        </nav>
+      </header>
       <section class="hero">
         <div class="hero-copy">
           <div class="eyebrow">
@@ -553,10 +529,9 @@
             <a class="textlink" href="mailto:cwgrout79@gmail.com">cwgrout79@gmail.com</a>
           </p>
         </div>
-        <a class="hero-credit" href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer">
-          College Station, TX · USGS The National Map
-        </a>
       </section>
+    </div>
+    <main>
       <div class="strip">
         <span>
           Texas A&amp;M University
