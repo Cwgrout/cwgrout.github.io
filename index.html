@@ -195,7 +195,6 @@
       .project {
         position:relative;
         isolation:isolate;
-        transition:transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
         border:1px solid var(--line);
         background:#f4f2f3;
         display:flex;
@@ -269,7 +268,7 @@
         align-self:flex-start;
         margin-top:auto
       }
-      details {
+      .project-body details {
         font-size:13px;
         color:var(--muted);
         margin-bottom:24px
@@ -419,52 +418,77 @@
           scroll-behavior:auto
         }
       }
-      .project-link::after {
-        content:"";
-        position:absolute;
-        inset:0;
-        z-index:1
+      .project-disclosure {
+        margin:0;
+        color:var(--ink);
       }
-      .project details {
-        position:relative;
+      .project-title {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:16px;
+        min-height:110px;
+        padding:24px 26px;
+        list-style:none;
+        font:normal clamp(20px, 2.2vw, 29px)/1.2 Georgia,serif;
+      }
+      .project-title::-webkit-details-marker {
+        display:none;
+      }
+      .project-title h3 {
+        font:inherit;
+        margin:0;
+      }
+      .project-title span {
+        color:var(--maroon);
+      }
+      .project-disclosure[open] .project-title {
+        background:var(--maroon);
+        color:white;
+      }
+      .project-disclosure[open] .project-title span {
+        color:inherit;
+        transform:rotate(45deg);
+      }
+      .project:has(> .project-disclosure[open]) {
         z-index:2;
-        align-self:flex-start
       }
-      .project details li {
-        cursor:text
+      .project-preview {
+        background:#f4f2f3;
+        border:1px solid var(--line);
+        box-shadow:0 20px 54px #41122238;
       }
-      .project:focus-within {
-        z-index:1;
-        border-color:var(--maroon);
-        box-shadow:0 12px 28px #41122228
+      .project-preview .project-visual svg {
+        width:100%;
+        height:100%;
       }
-      .project-link:focus-visible {
-        outline:none
+      .project-preview .project-visual {
+        height:200px;
       }
-      .project-link:focus-visible::after {
-        outline:3px solid var(--maroon);
-        outline-offset:4px
-      }
-      @media (hover:hover) and (pointer:fine) {
-        .project:hover {
-          z-index:1;
-          border-color:var(--maroon);
-          box-shadow:0 12px 28px #41122228
+      @media (min-width:761px) and (hover:hover) and (pointer:fine) {
+        .project-preview {
+          position:absolute;
+          top:100%;
+          inset-inline-start:-1px;
+          width:min(640px, calc(100vw - 88px));
+          max-height:min(65vh, 620px);
+          overflow:auto;
+          overscroll-behavior:contain;
+          transform-origin:top left;
+        }
+        .project:nth-child(even) .project-preview {
+          inset-inline-start:auto;
+          inset-inline-end:-1px;
+          transform-origin:top right;
         }
       }
-      @media (prefers-reduced-motion:no-preference) and (min-width:761px) {
-        .project:focus-within {
-          transform:translateY(-4px) scale(1.025)
+      @media (prefers-reduced-motion:no-preference) {
+        .project-disclosure[open] .project-preview {
+          animation:preview-in 280ms cubic-bezier(.2,.75,.25,1) both;
         }
-      }
-      @media (prefers-reduced-motion:no-preference) and (min-width:761px) and (hover:hover) and (pointer:fine) {
-        .project:hover {
-          transform:translateY(-4px) scale(1.025)
-        }
-      }
-      @media (prefers-reduced-motion:reduce) {
-        .project {
-          transition:none
+        @keyframes preview-in {
+          from { opacity:0; transform:translateY(-8px) scale(.96); }
+          to { opacity:1; transform:translateY(0) scale(1); }
         }
       }
       .project-visual img {
@@ -599,256 +623,274 @@
             </h2>
           </div>
           <span class="small">
-            Explore the maps. Follow the story.
+            Hover or select a project to preview it.
           </span>
         </div>
         <div class="projects">
           <article class="project">
-            <div class="project-visual visual-grid" aria-hidden="true">
-              <div class="matrix">
-                <i style="background:#ece9eb">
-                </i>
-                <i style="background:#d2cdd0">
-                </i>
-                <i style="background:#aaa3a7">
-                </i>
-                <i style="background:#cdaab8">
-                </i>
-                <i style="background:#a77b8c">
-                </i>
-                <i style="background:#8e5268">
-                </i>
-                <i style="background:#914861">
-                </i>
-                <i style="background:#742940">
-                </i>
-                <i style="background:#511527">
-                </i>
+            <details class="project-disclosure">
+              <summary class="project-title">
+                <h3>Food insecurity &amp; poverty across the United States</h3>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="project-preview">
+                <div class="project-visual visual-grid" aria-hidden="true">
+                  <div class="matrix">
+                    <i style="background:#ece9eb">
+                    </i>
+                    <i style="background:#d2cdd0">
+                    </i>
+                    <i style="background:#aaa3a7">
+                    </i>
+                    <i style="background:#cdaab8">
+                    </i>
+                    <i style="background:#a77b8c">
+                    </i>
+                    <i style="background:#8e5268">
+                    </i>
+                    <i style="background:#914861">
+                    </i>
+                    <i style="background:#742940">
+                    </i>
+                    <i style="background:#511527">
+                    </i>
+                  </div>
+                  <span class="visual-note">
+                    TWO VARIABLES. ONE GEOGRAPHIC VIEW.
+                  </span>
+                </div>
+                <div class="project-body">
+                  <div class="meta">
+                    01 / Social geography · April 2026
+                  </div>
+
+                  <p>
+                    An interactive comparison of food insecurity and poverty at state and city scales, exploring where these challenges overlap and where their patterns differ.
+                  </p>
+                  <div class="tags">
+                    <span>
+                      ArcGIS StoryMaps
+                    </span>
+                    <span>
+                      Bivariate mapping
+                    </span>
+                    <span>
+                      Data visualization
+                    </span>
+                  </div>
+                  <details>
+                    <summary>
+                      Project overview
+                    </summary>
+                    <ul>
+                      <li>
+                        <strong>
+                          Question:
+                        </strong>
+                        How do food insecurity and poverty vary across U.S. states and cities?
+                      </li>
+                      <li>
+                        <strong>
+                          Approach:
+                        </strong>
+                        Combine interactive maps, population context, and comparison charts.
+                      </li>
+                      <li>
+                        <strong>
+                          Takeaway:
+                        </strong>
+                        The two measures often track together, but regional differences deserve closer attention.
+                      </li>
+                    </ul>
+                  </details>
+                  <a class="textlink" aria-label="Explore StoryMap: Food insecurity &amp; poverty across the United States" href="https://storymaps.arcgis.com/stories/2ad409480f334ca6a6c915b40422fbba" target="_blank" rel="noopener">
+                    Explore StoryMap ↗
+                  </a>
+                </div>
               </div>
-              <span class="visual-note">
-                TWO VARIABLES. ONE GEOGRAPHIC VIEW.
-              </span>
-            </div>
-            <div class="project-body">
-              <div class="meta">
-                01 / Social geography · April 2026
-              </div>
-              <h3>
-                Food insecurity
-                &
-                poverty
-                <br>
-                across the United States
-              </h3>
-              <p>
-                An interactive comparison of food insecurity and poverty at state and city scales, exploring where these challenges overlap and where their patterns differ.
-              </p>
-              <div class="tags">
-                <span>
-                  ArcGIS StoryMaps
-                </span>
-                <span>
-                  Bivariate mapping
-                </span>
-                <span>
-                  Data visualization
-                </span>
-              </div>
-              <details>
-                <summary>
-                  Project overview
-                </summary>
-                <ul>
-                  <li>
-                    <strong>
-                      Question:
-                    </strong>
-                    How do food insecurity and poverty vary across U.S. states and cities?
-                  </li>
-                  <li>
-                    <strong>
-                      Approach:
-                    </strong>
-                    Combine interactive maps, population context, and comparison charts.
-                  </li>
-                  <li>
-                    <strong>
-                      Takeaway:
-                    </strong>
-                    The two measures often track together, but regional differences deserve closer attention.
-                  </li>
-                </ul>
-              </details>
-              <a class="textlink project-link" aria-label="Explore StoryMap: Food insecurity &amp; poverty across the United States" href="https://storymaps.arcgis.com/stories/2ad409480f334ca6a6c915b40422fbba" target="_blank" rel="noopener">
-                Explore StoryMap ↗
-              </a>
-            </div>
+            </details>
           </article>
           <article class="project">
-            <div class="project-visual restricted visual-grid" aria-hidden="true">
-              <svg viewBox="0 0 400 235" fill="none">
-                <g stroke="#898085" stroke-width="1">
-                  <path d="M-10 50L330 240M10 5L410 225M70 -10L420 180M140 -10L420 140M210 -10L420 100M0 110L220 235M0 165L130 235"/>
-                  <path d="M20 240L150 0M80 240L210 0M140 240L270 0M200 240L330 0M260 240L390 0"/>
-                </g>
-                <path d="M60 220L135 90 230 142 295 25" stroke="#681d35" stroke-width="4"/>
-                <g fill="#681d35" stroke="#f4f2f3" stroke-width="4">
-                  <circle cx="135" cy="90" r="8"/>
-                  <circle cx="230" cy="142" r="8"/>
-                  <circle cx="295" cy="25" r="8"/>
-                </g>
-              </svg>
-              <span class="visual-note">
-                URBAN MOBILITY / CHANGE OVER TIME
-              </span>
-            </div>
-            <div class="project-body">
-              <div class="meta">
-                02 / Urban mobility · April 2026
+            <details class="project-disclosure">
+              <summary class="project-title">
+                <h3>Taxi activity during the 2016 NYC blizzard</h3>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="project-preview">
+                <div class="project-visual restricted visual-grid" aria-hidden="true">
+                  <svg viewBox="0 0 400 235" fill="none">
+                    <g stroke="#898085" stroke-width="1">
+                      <path d="M-10 50L330 240M10 5L410 225M70 -10L420 180M140 -10L420 140M210 -10L420 100M0 110L220 235M0 165L130 235"/>
+                      <path d="M20 240L150 0M80 240L210 0M140 240L270 0M200 240L330 0M260 240L390 0"/>
+                    </g>
+                    <path d="M60 220L135 90 230 142 295 25" stroke="#681d35" stroke-width="4"/>
+                    <g fill="#681d35" stroke="#f4f2f3" stroke-width="4">
+                      <circle cx="135" cy="90" r="8"/>
+                      <circle cx="230" cy="142" r="8"/>
+                      <circle cx="295" cy="25" r="8"/>
+                    </g>
+                  </svg>
+                  <span class="visual-note">
+                    URBAN MOBILITY / CHANGE OVER TIME
+                  </span>
+                </div>
+                <div class="project-body">
+                  <div class="meta">
+                    02 / Urban mobility · April 2026
+                  </div>
+
+                  <p>
+                    A look at how a major winter storm changed taxi usage in New York City, comparing activity before, during, and after the January 2016 blizzard.
+                  </p>
+                  <div class="tags">
+                    <span>
+                      ArcGIS StoryMaps
+                    </span>
+                    <span>
+                      Temporal analysis
+                    </span>
+                    <span>
+                      Comparison maps
+                    </span>
+                  </div>
+                  <details>
+                    <summary>
+                      Project overview
+                    </summary>
+                    <ul>
+                      <li>
+                        <strong>
+                          Question:
+                        </strong>
+                        How did the January 2016 blizzard affect NYC taxi usage?
+                      </li>
+                      <li>
+                        <strong>
+                          Approach:
+                        </strong>
+                        Compare mapped changes, Manhattan neighborhood charts, and hourly activity in a calendar heat chart.
+                      </li>
+                      <li>
+                        <strong>
+                          Focus:
+                        </strong>
+                        Explore spatial and temporal differences around a major weather event.
+                      </li>
+                    </ul>
+                  </details>
+                  <a class="textlink" aria-label="Explore StoryMap: Taxi activity during the 2016 NYC blizzard" href="https://storymaps.arcgis.com/stories/cd6985131ccd499d8c464f1f94f1e0ad" target="_blank" rel="noopener">
+                    Explore StoryMap ↗
+                  </a>
+                </div>
               </div>
-              <h3>
-                Taxi activity during
-                <br>
-                the 2016 NYC blizzard
-              </h3>
-              <p>
-                A look at how a major winter storm changed taxi usage in New York City, comparing activity before, during, and after the January 2016 blizzard.
-              </p>
-              <div class="tags">
-                <span>
-                  ArcGIS StoryMaps
-                </span>
-                <span>
-                  Temporal analysis
-                </span>
-                <span>
-                  Comparison maps
-                </span>
-              </div>
-              <details>
-                <summary>
-                  Project overview
-                </summary>
-                <ul>
-                  <li>
-                    <strong>
-                      Question:
-                    </strong>
-                    How did the January 2016 blizzard affect NYC taxi usage?
-                  </li>
-                  <li>
-                    <strong>
-                      Approach:
-                    </strong>
-                    Compare mapped changes, Manhattan neighborhood charts, and hourly activity in a calendar heat chart.
-                  </li>
-                  <li>
-                    <strong>
-                      Focus:
-                    </strong>
-                    Explore spatial and temporal differences around a major weather event.
-                  </li>
-                </ul>
-              </details>
-              <a class="textlink project-link" aria-label="Explore StoryMap: Taxi activity during the 2016 NYC blizzard" href="https://storymaps.arcgis.com/stories/cd6985131ccd499d8c464f1f94f1e0ad" target="_blank" rel="noopener">
-                Explore StoryMap ↗
-              </a>
-            </div>
+            </details>
           </article>
           <article class="project">
-            <div class="project-visual visual-grid" aria-hidden="true">
-              <svg viewBox="0 0 400 235" fill="none">
-                <g fill="#e6e2e4" stroke="#969094">
-                  <path d="M52 44H152V93H52Z M176 44H298V93H176Z M322 44H360V93H322Z"/>
-                  <path d="M52 121H152V183H52Z M176 121H298V183H176Z M322 121H360V183H322Z"/>
-                </g>
-                <path d="M164 28V107H310V201M34 107H164" stroke="#802844" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <g fill="#681d35" stroke="#e4e2e3" stroke-width="3">
-                  <circle cx="164" cy="67" r="7"/>
-                  <circle cx="164" cy="107" r="7"/>
-                  <circle cx="238" cy="107" r="7"/>
-                  <circle cx="310" cy="107" r="7"/>
-                  <circle cx="310" cy="158" r="7"/>
-                </g>
-              </svg>
-              <span class="visual-note">
-                CAMPUS DRAINAGE / FIELD SURVEY
-              </span>
-            </div>
-            <div class="project-body">
-              <div class="meta">
-                03 / Environmental GIS · Field survey
+            <details class="project-disclosure">
+              <summary class="project-title">
+                <h3>Texas A&amp;M Flood Infrastructure Survey</h3>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="project-preview">
+                <div class="project-visual visual-grid" aria-hidden="true">
+                  <svg viewBox="0 0 400 235" fill="none">
+                    <g fill="#e6e2e4" stroke="#969094">
+                      <path d="M52 44H152V93H52Z M176 44H298V93H176Z M322 44H360V93H322Z"/>
+                      <path d="M52 121H152V183H52Z M176 121H298V183H176Z M322 121H360V183H322Z"/>
+                    </g>
+                    <path d="M164 28V107H310V201M34 107H164" stroke="#802844" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g fill="#681d35" stroke="#e4e2e3" stroke-width="3">
+                      <circle cx="164" cy="67" r="7"/>
+                      <circle cx="164" cy="107" r="7"/>
+                      <circle cx="238" cy="107" r="7"/>
+                      <circle cx="310" cy="107" r="7"/>
+                      <circle cx="310" cy="158" r="7"/>
+                    </g>
+                  </svg>
+                  <span class="visual-note">
+                    CAMPUS DRAINAGE / FIELD SURVEY
+                  </span>
+                </div>
+                <div class="project-body">
+                  <div class="meta">
+                    03 / Environmental GIS · Field survey
+                  </div>
+
+                  <p>
+                    A field survey of campus flood prevention infrastructure around Academic Plaza, Evans Library, and the East Quad.
+                  </p>
+                  <div class="tags">
+                    <span>ArcGIS StoryMaps</span>
+                    <span>Field survey</span>
+                    <span>Flood infrastructure</span>
+                  </div>
+                  <a class="textlink" aria-label="Explore StoryMap: Texas A&amp;M Flood Infrastructure Survey" href="https://arcg.is/0DWj0i0" target="_blank" rel="noopener">
+                    Explore StoryMap ↗
+                  </a>
+                </div>
               </div>
-              <h3>Texas A&amp;M Flood Infrastructure Survey</h3>
-              <p>
-                A field survey of campus flood prevention infrastructure around Academic Plaza, Evans Library, and the East Quad.
-              </p>
-              <div class="tags">
-                <span>ArcGIS StoryMaps</span>
-                <span>Field survey</span>
-                <span>Flood infrastructure</span>
-              </div>
-              <a class="textlink project-link" aria-label="Explore StoryMap: Texas A&amp;M Flood Infrastructure Survey" href="https://arcg.is/0DWj0i0" target="_blank" rel="noopener">
-                Explore StoryMap ↗
-              </a>
-            </div>
+            </details>
           </article>
           <article class="project">
-            <div class="project-visual poster-preview">
-              <img src="assets/screwworm-poster-static.png" alt="New World Screwworm poster on detection history and surveillance gaps" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="meta">
-                04 / Research · Detection history
+            <details class="project-disclosure">
+              <summary class="project-title">
+                <h3>New World Screwworm: Mapping detection history</h3>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="project-preview">
+                <div class="project-visual poster-preview">
+                  <img src="assets/screwworm-poster-static.png" alt="New World Screwworm poster on detection history and surveillance gaps" loading="lazy">
+                </div>
+                <div class="project-body">
+                  <div class="meta">
+                    04 / Research · Detection history
+                  </div>
+
+                  <p>
+                    A research poster examining reported detections across Guatemala, Mexico, and the United States, with a focus on detection gaps and reporting coverage.
+                  </p>
+                  <div class="tags">
+                    <span>
+                      ArcGIS Pro
+                    </span>
+                    <span>
+                      Time animation
+                    </span>
+                    <span>
+                      Detection history
+                    </span>
+                  </div>
+                  <details>
+                    <summary>
+                      Project overview
+                    </summary>
+                    <ul>
+                      <li>
+                        <strong>
+                          My role:
+                        </strong>
+                        Identify gaps in detection history and investigate possible routes and locations of entry before detection.
+                      </li>
+                      <li>
+                        <strong>
+                          Method:
+                        </strong>
+                        Map date-linked reports in a timeline animation and compare reporting coverage.
+                      </li>
+                      <li>
+                        <strong>
+                          Interpretation:
+                        </strong>
+                        Dates represent different reporting milestones across sources; this map alone does not establish transmission dates or entry routes.
+                      </li>
+                    </ul>
+                  </details>
+                  <a class="textlink" aria-label="View research poster: New World Screwworm, mapping detection history" href="screwworm.html">
+                    View research poster ↗
+                  </a>
+                </div>
               </div>
-              <h3>
-                New World Screwworm
-                <br>
-                Mapping detection history
-              </h3>
-              <p>
-                A research poster examining reported detections across Guatemala, Mexico, and the United States, with a focus on detection gaps and reporting coverage.
-              </p>
-              <div class="tags">
-                <span>
-                  ArcGIS Pro
-                </span>
-                <span>
-                  Time animation
-                </span>
-                <span>
-                  Detection history
-                </span>
-              </div>
-              <details>
-                <summary>
-                  Project overview
-                </summary>
-                <ul>
-                  <li>
-                    <strong>
-                      My role:
-                    </strong>
-                    Identify gaps in detection history and investigate possible routes and locations of entry before detection.
-                  </li>
-                  <li>
-                    <strong>
-                      Method:
-                    </strong>
-                    Map date-linked reports in a timeline animation and compare reporting coverage.
-                  </li>
-                  <li>
-                    <strong>
-                      Interpretation:
-                    </strong>
-                    Dates represent different reporting milestones across sources; this map alone does not establish transmission dates or entry routes.
-                  </li>
-                </ul>
-              </details>
-              <a class="textlink project-link" aria-label="View research poster: New World Screwworm, mapping detection history" href="screwworm.html">
-                View research poster ↗
-              </a>
-            </div>
+            </details>
           </article>
         </div>
       </section>
@@ -923,5 +965,37 @@
         </a>
       </footer>
     </main>
-  </body>
+    <script>
+    const projectDisclosures = document.querySelectorAll('.project-disclosure');
+
+    for (const disclosure of projectDisclosures) {
+      const title = disclosure.querySelector('.project-title');
+
+      disclosure.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          disclosure.open = true;
+        }
+      });
+
+      disclosure.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse' && !disclosure.contains(document.activeElement)) {
+          disclosure.open = false;
+        }
+      });
+
+      disclosure.addEventListener('focusout', (event) => {
+        if (!disclosure.contains(event.relatedTarget) && !disclosure.matches(':hover')) {
+          disclosure.open = false;
+        }
+      });
+
+      disclosure.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && disclosure.open) {
+          disclosure.open = false;
+          title.focus();
+        }
+      });
+    }
+  </script>
+</body>
 </html>
