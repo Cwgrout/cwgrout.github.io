@@ -9,11 +9,11 @@
     </title>
     <style>
       :root {
-        --ink:#1a3438;
-        --muted:#333b39;
-        --paper:#f6f5ef;
-        --line:#d6dcd5;
-        --green:#426651
+        --ink:#321b23;
+        --muted:#393638;
+        --paper:#e4e2e3;
+        --line:#aba6a8;
+        --maroon:#681d35
       }
       * {
         box-sizing:border-box
@@ -33,7 +33,7 @@
         text-decoration:none
       }
       a:focus-visible,summary:focus-visible {
-        outline:3px solid #b57335;
+        outline:3px solid #681d35;
         outline-offset:5px
       }
       header {
@@ -66,7 +66,7 @@
         font-size:13px
       }
       nav a:hover {
-        color:var(--green);
+        color:var(--maroon);
         text-decoration:underline
       }
       main {
@@ -86,7 +86,7 @@
         font-weight:bold;
         letter-spacing:2.2px;
         text-transform:uppercase;
-        color:var(--green)
+        color:var(--maroon)
       }
       h1 {
         font:normal clamp(42px,5.2vw,69px)/1.08 Georgia,serif;
@@ -94,7 +94,7 @@
         margin:22px 0
       }
       h1 em {
-        color:var(--green);
+        color:var(--maroon);
         font-weight:normal
       }
       .intro {
@@ -111,13 +111,13 @@
       }
       .button {
         display:inline-block;
-        background:var(--ink);
+        background:var(--maroon);
         color:white;
         padding:12px 21px;
         font-size:13px
       }
       .button:hover {
-        background:var(--green)
+        background:var(--ink)
       }
       .textlink {
         font-size:13px;
@@ -127,9 +127,9 @@
       .atlas {
         position:relative;
         height:385px;
-        background:#e7ece3;
+        background:#b8b3b6;
         overflow:hidden;
-        border:1px solid #d5dfd3
+        border:1px solid #999396
       }
       .atlas svg {
         width:100%;
@@ -141,7 +141,7 @@
         bottom:20px;
         font:10px/1.8 monospace;
         letter-spacing:1px;
-        background:#f6f5efdf;
+        background:#f4f2f3df;
         padding:9px 12px
       }
       .compass {
@@ -189,18 +189,21 @@
       }
       .projects {
         display:grid;
-        grid-template-columns:1.5fr 1fr;
+        grid-template-columns:repeat(2,minmax(0,1fr));
         gap:26px
       }
       .project {
+        position:relative;
+        isolation:isolate;
+        transition:transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
         border:1px solid var(--line);
-        background:#fdfcf8;
+        background:#f4f2f3;
         display:flex;
         flex-direction:column
       }
       .project-visual {
         height:235px;
-        background:#dfe8e1;
+        background:#a7a2a5;
         position:relative;
         overflow:hidden;
         display:flex;
@@ -216,7 +219,7 @@
         grid-template-columns:repeat(3,47px);
         gap:4px;
         transform:rotate(-12deg);
-        box-shadow:16px 18px 0 #143c3820
+        box-shadow:16px 18px 0 #41122228
       }
       .matrix i {
         width:47px;
@@ -239,7 +242,7 @@
         font-size:10px;
         letter-spacing:1.5px;
         text-transform:uppercase;
-        color:var(--green)
+        color:var(--maroon)
       }
       h3 {
         font:normal 27px/1.2 Georgia,serif;
@@ -281,15 +284,15 @@
       .lockgraphic {
         width:86px;
         height:105px;
-        border:1px solid #98aaa0;
-        background:#edf0e8;
+        border:1px solid #938c90;
+        background:#e6e2e4;
         position:relative;
-        box-shadow:12px 12px 0 #ced9d0
+        box-shadow:12px 12px 0 #b7b2b5
       }
       .lockgraphic:before,.lockgraphic:after {
         content:'';
         position:absolute;
-        background:#a9bbb0;
+        background:#a39da0;
         height:2px;
         left:17px;
         right:17px;
@@ -300,7 +303,7 @@
         right:30px
       }
       .project-visual.restricted {
-        background:#e9eae3
+        background:#cbc7c9
       }
       .about-grid {
         display:grid;
@@ -416,6 +419,54 @@
           scroll-behavior:auto
         }
       }
+      .project-link::after {
+        content:"";
+        position:absolute;
+        inset:0;
+        z-index:1
+      }
+      .project details {
+        position:relative;
+        z-index:2;
+        align-self:flex-start
+      }
+      .project details li {
+        cursor:text
+      }
+      .project:focus-within {
+        z-index:1;
+        border-color:var(--maroon);
+        box-shadow:0 12px 28px #41122228
+      }
+      .project-link:focus-visible {
+        outline:none
+      }
+      .project-link:focus-visible::after {
+        outline:3px solid var(--maroon);
+        outline-offset:4px
+      }
+      @media (hover:hover) and (pointer:fine) {
+        .project:hover {
+          z-index:1;
+          border-color:var(--maroon);
+          box-shadow:0 12px 28px #41122228
+        }
+      }
+      @media (prefers-reduced-motion:no-preference) and (min-width:761px) {
+        .project:focus-within {
+          transform:translateY(-4px) scale(1.025)
+        }
+      }
+      @media (prefers-reduced-motion:no-preference) and (min-width:761px) and (hover:hover) and (pointer:fine) {
+        .project:hover {
+          transform:translateY(-4px) scale(1.025)
+        }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .project {
+          transition:none
+        }
+      }
       .project-visual img {
         display:block;
         width:100%;
@@ -423,7 +474,7 @@
         object-fit:cover
       }
       .project-visual.poster-preview {
-        background:#e9eae3;
+        background:#cbc7c9;
         padding:14px
       }
       .poster-preview img {
@@ -489,11 +540,11 @@
           <svg viewBox="0 0 440 385" fill="none">
             <defs>
               <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-                <path d="M44 0H0V44" stroke="#9bb19f" stroke-width=".5" opacity=".5"/>
+                <path d="M44 0H0V44" stroke="#5f575b" stroke-width=".5" opacity=".5"/>
               </pattern>
             </defs>
             <rect width="440" height="385" fill="url(#grid)"/>
-            <g stroke="#8ea98e" opacity=".7">
+            <g stroke="#77646c" opacity=".7">
               <path d="M-60 290C40 400 133 264 120 190S157 50 260 100 350 155 470 35"/>
               <path d="M-70 270C35 380 152 264 140 190S165 75 260 120 370 175 470 65"/>
               <path d="M-60 245C35 345 167 265 160 190S180 100 260 143 385 195 470 90"/>
@@ -503,12 +554,12 @@
               <path d="M-20 145C35 225 240 244 243 205S247 210 283 234 425 288 490 205"/>
               <path d="M-10 120C35 200 250 220 264 217S300 300 440 320"/>
             </g>
-            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#e8f4f3" stroke-width="13"/>
-            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#8aabb0" stroke-width="1"/>
-            <path d="M50 75L185 150 300 120 385 280" stroke="#607963" stroke-dasharray="4 5"/>
-            <circle cx="185" cy="150" r="7" fill="#426651"/>
-            <circle cx="185" cy="150" r="16" stroke="#426651"/>
-            <circle cx="300" cy="120" r="4" fill="#426651"/>
+            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#ece8ea" stroke-width="13"/>
+            <path d="M-10 355C85 300 80 260 130 250S200 280 255 205 300 170 330 90 395 80 450 25" stroke="#681d35" stroke-width="1"/>
+            <path d="M50 75L185 150 300 120 385 280" stroke="#681d35" stroke-dasharray="4 5"/>
+            <circle cx="185" cy="150" r="7" fill="#681d35"/>
+            <circle cx="185" cy="150" r="16" stroke="#681d35"/>
+            <circle cx="300" cy="120" r="4" fill="#681d35"/>
           </svg>
           <div class="compass">
             N
@@ -555,23 +606,23 @@
           <article class="project">
             <div class="project-visual visual-grid" aria-hidden="true">
               <div class="matrix">
-                <i style="background:#e8e8dd">
+                <i style="background:#ece9eb">
                 </i>
-                <i style="background:#ace0d3">
+                <i style="background:#d2cdd0">
                 </i>
-                <i style="background:#5ab9ae">
+                <i style="background:#aaa3a7">
                 </i>
-                <i style="background:#c4b3d1">
+                <i style="background:#cdaab8">
                 </i>
-                <i style="background:#9ca5c8">
+                <i style="background:#a77b8c">
                 </i>
-                <i style="background:#568ba0">
+                <i style="background:#8e5268">
                 </i>
-                <i style="background:#9a76ad">
+                <i style="background:#914861">
                 </i>
-                <i style="background:#776ca2">
+                <i style="background:#742940">
                 </i>
-                <i style="background:#3e5178">
+                <i style="background:#511527">
                 </i>
               </div>
               <span class="visual-note">
@@ -628,7 +679,7 @@
                   </li>
                 </ul>
               </details>
-              <a class="textlink" href="https://storymaps.arcgis.com/stories/2ad409480f334ca6a6c915b40422fbba" target="_blank" rel="noopener">
+              <a class="textlink project-link" aria-label="Explore StoryMap: Food insecurity &amp; poverty across the United States" href="https://storymaps.arcgis.com/stories/2ad409480f334ca6a6c915b40422fbba" target="_blank" rel="noopener">
                 Explore StoryMap ↗
               </a>
             </div>
@@ -636,12 +687,12 @@
           <article class="project">
             <div class="project-visual restricted visual-grid" aria-hidden="true">
               <svg viewBox="0 0 400 235" fill="none">
-                <g stroke="#a4b3b4" stroke-width="1">
+                <g stroke="#898085" stroke-width="1">
                   <path d="M-10 50L330 240M10 5L410 225M70 -10L420 180M140 -10L420 140M210 -10L420 100M0 110L220 235M0 165L130 235"/>
                   <path d="M20 240L150 0M80 240L210 0M140 240L270 0M200 240L330 0M260 240L390 0"/>
                 </g>
-                <path d="M60 220L135 90 230 142 295 25" stroke="#b7823c" stroke-width="4"/>
-                <g fill="#b7823c" stroke="#f8f6ee" stroke-width="4">
+                <path d="M60 220L135 90 230 142 295 25" stroke="#681d35" stroke-width="4"/>
+                <g fill="#681d35" stroke="#f4f2f3" stroke-width="4">
                   <circle cx="135" cy="90" r="8"/>
                   <circle cx="230" cy="142" r="8"/>
                   <circle cx="295" cy="25" r="8"/>
@@ -699,7 +750,7 @@
                   </li>
                 </ul>
               </details>
-              <a class="textlink" href="https://storymaps.arcgis.com/stories/cd6985131ccd499d8c464f1f94f1e0ad" target="_blank" rel="noopener">
+              <a class="textlink project-link" aria-label="Explore StoryMap: Taxi activity during the 2016 NYC blizzard" href="https://storymaps.arcgis.com/stories/cd6985131ccd499d8c464f1f94f1e0ad" target="_blank" rel="noopener">
                 Explore StoryMap ↗
               </a>
             </div>
@@ -707,12 +758,12 @@
           <article class="project">
             <div class="project-visual visual-grid" aria-hidden="true">
               <svg viewBox="0 0 400 235" fill="none">
-                <g fill="#edf0e8" stroke="#a4b3a7">
+                <g fill="#e6e2e4" stroke="#969094">
                   <path d="M52 44H152V93H52Z M176 44H298V93H176Z M322 44H360V93H322Z"/>
                   <path d="M52 121H152V183H52Z M176 121H298V183H176Z M322 121H360V183H322Z"/>
                 </g>
-                <path d="M164 28V107H310V201M34 107H164" stroke="#527b82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <g fill="#426651" stroke="#f6f5ef" stroke-width="3">
+                <path d="M164 28V107H310V201M34 107H164" stroke="#802844" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#681d35" stroke="#e4e2e3" stroke-width="3">
                   <circle cx="164" cy="67" r="7"/>
                   <circle cx="164" cy="107" r="7"/>
                   <circle cx="238" cy="107" r="7"/>
@@ -737,15 +788,15 @@
                 <span>Field survey</span>
                 <span>Flood infrastructure</span>
               </div>
-              <a class="textlink" href="https://arcg.is/0DWj0i0" target="_blank" rel="noopener">
+              <a class="textlink project-link" aria-label="Explore StoryMap: Texas A&amp;M Flood Infrastructure Survey" href="https://arcg.is/0DWj0i0" target="_blank" rel="noopener">
                 Explore StoryMap ↗
               </a>
             </div>
           </article>
           <article class="project">
-            <a class="project-visual poster-preview" href="screwworm.html" aria-label="View the New World Screwworm research poster">
+            <div class="project-visual poster-preview">
               <img src="assets/screwworm-poster-static.png" alt="New World Screwworm poster on detection history and surveillance gaps" loading="lazy">
-            </a>
+            </div>
             <div class="project-body">
               <div class="meta">
                 04 / Research · Detection history
@@ -794,7 +845,7 @@
                   </li>
                 </ul>
               </details>
-              <a class="textlink" href="screwworm.html">
+              <a class="textlink project-link" aria-label="View research poster: New World Screwworm, mapping detection history" href="screwworm.html">
                 View research poster ↗
               </a>
             </div>
