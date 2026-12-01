@@ -10,7 +10,7 @@
     <style>
       :root {
         --ink:#1a3438;
-        --muted:#5c6b69;
+        --muted:#333b39;
         --paper:#f6f5ef;
         --line:#d6dcd5;
         --green:#426651
@@ -416,26 +416,18 @@
           scroll-behavior:auto
         }
       }
-      .screwworm-project {
-        grid-column:1/-1;
-        display:grid;
-        grid-template-columns:1.15fr 1fr
+      .project-visual img {
+        display:block;
+        width:100%;
+        height:100%;
+        object-fit:cover
       }
-      .poster-preview {
-        display:flex;
-        align-items:center;
+      .project-visual.poster-preview {
         background:#e9eae3;
         padding:14px
       }
       .poster-preview img {
-        width:100%;
-        height:auto;
-        display:block
-      }
-      @media(max-width:760px) {
-        .screwworm-project {
-          grid-template-columns:1fr
-        }
+        object-fit:contain
       }
     </style>
   </head>
@@ -476,11 +468,7 @@
             </em>
           </h1>
           <p class="intro">
-            I’m Carter Grout, a Geographic Information Systems
-            &
-            Technology student at Texas A
-            &M;
-            University. I turn geographic data into maps that make complex information easier to explore.
+            I’m Carter Grout. I hold a B.S. in Geographic Information Systems and Technology from Texas A&amp;M University. I turn geographic data into maps that make complex information easier to explore.
           </p>
           <div class="actions">
             <a class="button" href="#work">
@@ -493,6 +481,9 @@
               A little about me
             </a>
           </div>
+          <p>
+            <a class="textlink" href="mailto:cwgrout79@gmail.com">cwgrout79@gmail.com</a>
+          </p>
         </div>
         <div class="atlas" aria-hidden="true">
           <svg viewBox="0 0 440 385" fill="none">
@@ -534,9 +525,7 @@
       </section>
       <div class="strip">
         <span>
-          Texas A
-          &M;
-          University
+          Texas A&amp;M University
         </span>
         <span>
           Spatial analysis
@@ -552,7 +541,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">
-              Selected work / 01—03
+              Selected work / 01—04
             </div>
             <h2>
               Projects in perspective.
@@ -715,13 +704,35 @@
               </a>
             </div>
           </article>
-          <article class="project screwworm-project">
-            <a class="poster-preview" href="screwworm.html" aria-label="View the animated New World Screwworm research poster">
-              <img src="assets/screwworm-poster-static.png" alt="Map of New World Screwworm detection reports across Guatemala, Mexico, and the United States" loading="lazy">
+          <article class="project">
+            <div class="project-visual">
+              <img src="assets/flood-infrastructure-survey.jpg" alt="" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="meta">
+                03 / Environmental GIS · Field survey
+              </div>
+              <h3>Texas A&amp;M Flood Infrastructure Survey</h3>
+              <p>
+                A field survey of campus flood prevention infrastructure around Academic Plaza, Evans Library, and the East Quad.
+              </p>
+              <div class="tags">
+                <span>ArcGIS StoryMaps</span>
+                <span>Field survey</span>
+                <span>Flood infrastructure</span>
+              </div>
+              <a class="textlink" href="https://arcg.is/0DWj0i0" target="_blank" rel="noopener">
+                Explore StoryMap ↗
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <a class="project-visual poster-preview" href="screwworm.html" aria-label="View the New World Screwworm research poster">
+              <img src="assets/screwworm-poster-static.png" alt="New World Screwworm poster on detection history and surveillance gaps" loading="lazy">
             </a>
             <div class="project-body">
               <div class="meta">
-                03 / Research · Detection history
+                04 / Research · Detection history
               </div>
               <h3>
                 New World Screwworm
@@ -787,9 +798,7 @@
         </div>
         <div class="about-copy">
           <p>
-            My work connects GIS, environmental applications, and clear visual communication. At Texas A
-            &M;
-            , I’m developing the technical skills to analyze spatial data and present it in a way people can use.
+            My work connects GIS, environmental applications, and clear visual communication. I earned my bachelor’s degree in Geographic Information Systems and Technology at Texas A&amp;M University, where I built skills in spatial analysis, cartography, and interactive mapping.
           </p>
           <p>
             My environmental internship experience includes municipal utility mapping, watershed planning support, and fieldwork for stream mitigation banks, including stream cross-sections and tree plotting.
@@ -840,9 +849,7 @@
         <span>
           GIS
           &
-          Technology · Texas A
-          &M;
-          University
+          Technology · Texas A&amp;M University
         </span>
         <a href="#">
           Back to top ↑
