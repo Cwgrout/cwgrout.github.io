@@ -90,44 +90,63 @@
       .hero-copy {
         max-width:650px
       }
-      .hero-mark {
+      .hero-compass {
         position:relative;
-        display:grid;
-        place-items:center;
         justify-self:end;
         align-self:start;
-        width:clamp(110px, 17vw, 208px);
+        width:clamp(122px, 17vw, 208px);
         aspect-ratio:1;
         margin:12px clamp(0px, 3vw, 42px) 0 0;
-        border:1px solid currentColor;
+        border:1px solid var(--maroon);
         border-radius:50%;
-        color:var(--maroon);
-        background:#eeebedb8;
-        font:normal clamp(32px, 6vw, 76px)/1 Georgia,serif;
-        letter-spacing:-.09em;
+        color:var(--ink);
+        background:#eeebede6;
+        font:700 clamp(10px, 1.1vw, 14px)/1 Arial,sans-serif;
         pointer-events:none
       }
-      .hero-mark::before {
+      .hero-compass::before {
         content:"";
         position:absolute;
-        inset:9%;
-        border:1px solid currentColor;
-        border-radius:inherit;
-        opacity:.32
+        inset:16%;
+        border:1px solid var(--line);
+        border-radius:50%
       }
-      .hero-mark::after {
+      .compass-north,.compass-east,.compass-south,.compass-west {
+        position:absolute
+      }
+      .compass-north,.compass-south {
+        left:50%;
+        transform:translateX(-50%)
+      }
+      .compass-north { top:6%; color:var(--maroon) }
+      .compass-south { bottom:6% }
+      .compass-east,.compass-west {
+        top:50%;
+        transform:translateY(-50%)
+      }
+      .compass-east { right:6% }
+      .compass-west { left:6% }
+      .compass-needle {
+        position:absolute;
+        inset:20% 42%;
+        background:linear-gradient(var(--maroon) 50%, #777075 50%);
+        clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+        transform:rotate(var(--heading, 0deg))
+      }
+      .hero-compass::after {
         content:"";
         position:absolute;
-        left:50%;
-        top:-5%;
-        width:10%;
-        aspect-ratio:1;
-        background:currentColor;
-        transform:translateX(-50%) rotate(45deg)
+        inset:47%;
+        border:1px solid var(--maroon);
+        border-radius:50%;
+        background:#eeebed
       }
       @media(prefers-reduced-motion:reduce) {
-        .hero-mark {
+        .hero-compass {
           opacity:1 !important
+        }
+        .compass-needle {
+          transform:none
         }
       }
       .eyebrow {
@@ -393,11 +412,11 @@
           gap:16px;
           padding:28px 22px 44px
         }
-        .hero-mark {
+        .hero-compass {
           grid-row:1;
-          width:64px;
+          width:80px;
           margin:0;
-          font-size:26px
+          font-size:9px
         }
         h1 {
           font-size:47px
@@ -581,7 +600,13 @@
             <a class="textlink" href="mailto:cwgrout79@gmail.com">cwgrout79@gmail.com</a>
           </p>
         </div>
-        <div class="hero-mark" aria-hidden="true">CG</div>
+        <div class="hero-compass" aria-hidden="true">
+          <span class="compass-north">N</span>
+          <span class="compass-east">E</span>
+          <span class="compass-south">S</span>
+          <span class="compass-west">W</span>
+          <span class="compass-needle"></span>
+        </div>
       </section>
     </div>
     <main>
@@ -954,24 +979,25 @@
     </main>
     <script>
     const hero = document.querySelector('.hero');
-    const heroMark = hero.querySelector('.hero-mark');
-    let fadeFrame = null;
+    const compass = hero.querySelector('.hero-compass');
+    let compassFrame = null;
 
-    function updateHeroMark() {
-      const { top, height } = hero.getBoundingClientRect();
-      heroMark.style.opacity = Math.max(0, Math.min(1, 1 + top / (height * 0.65)));
-      fadeFrame = null;
+    function updateCompass() {
+      const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
+      compass.style.setProperty('--heading', `${progress * 360}deg`);
+      compass.style.opacity = Math.max(0, Math.min(1, 2 - progress * 2));
+      compassFrame = null;
     }
 
-    function scheduleHeroMarkUpdate() {
-      if (fadeFrame === null) {
-        fadeFrame = requestAnimationFrame(updateHeroMark);
+    function scheduleCompassUpdate() {
+      if (compassFrame === null) {
+        compassFrame = requestAnimationFrame(updateCompass);
       }
     }
 
-    window.addEventListener('scroll', scheduleHeroMarkUpdate, { passive:true });
-    window.addEventListener('resize', scheduleHeroMarkUpdate);
-    updateHeroMark();
+    window.addEventListener('scroll', scheduleCompassUpdate, { passive:true });
+    window.addEventListener('resize', scheduleCompassUpdate);
+    updateCompass();
 
     const projectDisclosures = document.querySelectorAll('.project-disclosure');
 
