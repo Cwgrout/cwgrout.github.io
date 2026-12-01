@@ -80,8 +80,7 @@
       }
       .hero {
         display:grid;
-        grid-template-columns:minmax(0, 650px) auto;
-        justify-content:space-between;
+        grid-template-columns:minmax(0, 650px) minmax(220px, 1fr);
         gap:24px;
         max-width:1280px;
         margin:auto;
@@ -92,11 +91,9 @@
       }
       .hero-compass {
         position:relative;
-        justify-self:end;
-        align-self:start;
-        width:clamp(122px, 17vw, 208px);
+        place-self:center;
+        width:clamp(150px, 20vw, 244px);
         aspect-ratio:1;
-        margin:12px clamp(0px, 3vw, 42px) 0 0;
         border:1px solid var(--maroon);
         border-radius:50%;
         color:var(--ink);
@@ -414,8 +411,7 @@
         }
         .hero-compass {
           grid-row:1;
-          width:80px;
-          margin:0;
+          width:92px;
           font-size:9px
         }
         h1 {
